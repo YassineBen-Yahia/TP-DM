@@ -1,0 +1,4 @@
+dataset,input_files,rows_expected_sum_inputs,rows_written,rows_in_parquet,row_count_preserved,schemas_identical,columns_union,output
+tunisair_zindi,2,117166,117166,117166,True,False,10,tunisair_flights.parquet
+nycflights13,1,336776,336776,336776,True,True,20,nyc13_flights.parquet
+nycflights23,1,435352,435352,435352,True,True,19,nyc23_flights.parquet

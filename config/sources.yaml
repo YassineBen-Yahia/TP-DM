@@ -1,0 +1,81 @@
+# SmartDelay — registre des sources de données
+# Utilisé par scripts/download_data.py.
+# method: http (téléchargement direct) | local_import (fichier obtenu manuellement) | bts_monthly
+# redistribution: yes | no | unknown
+sources:
+- id: tunisair_zindi
+  group: tunisia
+  provider: Zindi Africa — Flight Delay Prediction Challenge (données Tunisair)
+  method: local_import
+  target_dir: data/raw/tunisia/zindi
+  expected_files:
+  - Train.csv
+  - Test.csv
+  documentation: https://zindi.world/competitions/flight-delay-prediction-challenge/data
+  licence: 'Règles du concours Zindi : données propriété de Zindi et de l''hôte ; usage réservé aux participants'
+  redistribution: 'no'
+  coverage: 2016-01-01 → 2018-12-31 (mesurée)
+  notes: Téléchargement soumis à un compte Zindi et à l'acceptation des règles du concours ; fichiers non redistribuables,
+    à importer localement (--zindi-train / --zindi-test).
+- id: nycflights13
+  group: international
+  provider: nycflights13 (Wickham, tidyverse) — extrait BTS, vols au départ de JFK/LGA/EWR en 2013 ; copie CSV Rdatasets
+  method: http
+  target_dir: data/raw/international/nycflights13
+  urls:
+  - https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/nycflights13/flights.csv
+  - https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/nycflights13/weather.csv
+  - https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/nycflights13/airports.csv
+  - https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/nycflights13/airlines.csv
+  - https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/nycflights13/planes.csv
+  expected_format: csv
+  documentation: https://nycflights13.tidyverse.org/
+  licence: 'CC0 (paquet R nycflights13) ; données sources BTS / FAA / IEM : domaine public'
+  redistribution: 'yes'
+  coverage: 2013-01-01 → 2013-12-31
+  notes: Recoupé avec le paquet PyPI nycflights13 (même nombre de lignes attendu).
+- id: nycflights23
+  group: international
+  provider: nycflights23 (Ismay, Couch, Wickham — ModernDive) — extrait BTS, vols au départ de JFK/LGA/EWR en 2023
+  method: http
+  target_dir: data/raw/international/nycflights23
+  urls:
+  - https://raw.githubusercontent.com/moderndive/nycflights23/main/data/flights.rda
+  - https://raw.githubusercontent.com/moderndive/nycflights23/main/data/weather.rda
+  - https://raw.githubusercontent.com/moderndive/nycflights23/main/data/airports.rda
+  - https://raw.githubusercontent.com/moderndive/nycflights23/main/data/airlines.rda
+  - https://raw.githubusercontent.com/moderndive/nycflights23/main/data/planes.rda
+  expected_format: rda
+  documentation: https://moderndive.github.io/nycflights23/
+  licence: CC0 (paquet CRAN nycflights23)
+  redistribution: 'yes'
+  coverage: 2023-01-01 → 2023-12-31
+  notes: Fichiers .rda originaux conservés ; conversion CSV dérivée (format seulement).
+- id: ourairports
+  group: complementary
+  provider: OurAirports (David Megginson) — dépôt officiel ourairports-data
+  method: http
+  target_dir: data/raw/complementary/airports
+  urls:
+  - https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+  - https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/countries.csv
+  expected_format: csv
+  documentation: https://ourairports.com/data/
+  licence: Domaine public (déclaré par OurAirports)
+  redistribution: 'yes'
+  coverage: instantané au jour du téléchargement
+  notes: Dépôt GitHub officiel des données OurAirports.
+- id: openflights_airlines
+  group: complementary
+  provider: OpenFlights — table des compagnies aériennes
+  method: http
+  target_dir: data/raw/complementary/airlines
+  urls:
+  - https://raw.githubusercontent.com/jpatokal/openflights/master/data/airlines.dat
+  expected_format: csv
+  documentation: https://openflights.org/data.php
+  licence: Open Database License (ODbL) 1.0
+  redistribution: 'yes'
+  coverage: instantané (base non maintenue activement depuis 2014)
+  notes: 'Table non maintenue : UG y figure sous l''ancien nom Tuninter (devenu Sevenair en 2007 puis Tunisair Express
+    en 2011).'

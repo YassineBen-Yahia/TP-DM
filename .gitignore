@@ -1,0 +1,12 @@
+# Données Zindi : redistribution interdite par les règles du concours
+data/raw/tunisia/zindi/
+data/consolidated/tunisair_flights.*
+# Sorties régénérées par les notebooks
+results/
+exports/
+# Divers
+*.part
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/

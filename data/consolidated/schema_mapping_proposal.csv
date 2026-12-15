@@ -1,0 +1,18 @@
+standard_name,tunisair_zindi,nycflights13_23,bts_ontime,meaning_fr,remark_fr
+flight_date,DATOP,year+month+day,FlightDate,Date du vol,Tunisair : date d'opération ; NYC/BTS : date de départ programmée (locale)
+airline_code,FLTID (préfixe),carrier,Reporting_Airline,Code compagnie,"Tunisair : à extraire du préfixe de FLTID (TU, UG...) — non vérifié pour tous les préfixes"
+flight_number,FLTID (suffixe),flight,Flight_Number_Reporting_Airline,Numéro de vol,
+origin_airport,DEPSTN,origin,Origin,Aéroport de départ (IATA),
+dest_airport,ARRSTN,dest,Dest,Aéroport d'arrivée (IATA),
+sched_dep_datetime,STD,sched_dep_time (+date),CRSDepTime (+FlightDate),Départ programmé,Fuseau Tunisair non documenté ; NYC/BTS : heure locale
+sched_arr_datetime,STA (format HH.MM.SS),sched_arr_time,CRSArrTime,Arrivée programmée,NYC/BTS : heure locale de l'aéroport d'arrivée
+actual_dep_time,— (absent),dep_time,DepTime,Départ réel,Disponible après le départ
+actual_arr_time,— (absent),arr_time,ArrTime,Arrivée réelle,Disponible après l'arrivée
+dep_delay_min,— (absent),dep_delay,DepDelay,Retard au départ (min),
+arr_delay_min,— (absent),arr_delay,ArrDelay,Retard à l'arrivée (min),Variable cible de référence
+delay_min_unspecified,target,—,—,Retard (min) de nature non documentée,NE PAS assimiler à arr_delay sans vérification
+aircraft_id,AC,tailnum,Tail_Number,Identifiant avion,Tunisair : code compagnie + type + immatriculation abrégée (non vérifié)
+flight_status,STATUS,— (dérivable : dep_time manquant),Cancelled / Diverted,Statut du vol,Codes Tunisair non documentés
+distance_miles,—,distance,Distance,Distance (miles),À convertir en km si comparaison
+air_time_min,—,air_time,AirTime,Temps de vol (min),Disponible après le vol
+is_late_15,dérivable de target (sens incertain),arr_delay >= 15,ArrDel15,Cible binaire proposée,Construction lors du nettoyage

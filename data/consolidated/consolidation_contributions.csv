@@ -1,0 +1,5 @@
+dataset,source_file,rows,columns,schema_hash,column_names
+tunisair_zindi,data/raw/tunisia/zindi/Train.csv,107833,10,f520ef32a96b,ID|DATOP|FLTID|DEPSTN|ARRSTN|STD|STA|STATUS|AC|target
+tunisair_zindi,data/raw/tunisia/zindi/Test.csv,9333,9,e4e327414c85,ID|DATOP|FLTID|DEPSTN|ARRSTN|STD|STA|STATUS|AC
+nycflights13,data/raw/international/nycflights13/flights.csv,336776,20,83ee26654c23,rownames|year|month|day|dep_time|sched_dep_time|dep_delay|arr_time|sched_arr_time|arr_delay|carrier|flight|tailnum|origin|dest|air_time|distance|hour|minute|time_hour
+nycflights23,data/raw/international/nycflights23/flights.rda (via converted_csv/flights.csv),435352,19,88359b5b25cc,year|month|day|dep_time|sched_dep_time|dep_delay|arr_time|sched_arr_time|arr_delay|carrier|flight|tailnum|origin|dest|air_time|distance|hour|minute|time_hour

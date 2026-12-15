@@ -1,0 +1,15 @@
+# Versions utilisées et vérifiées (Python 3.13)
+pandas==3.0.5
+numpy==2.5.3
+pyarrow==26.0.1
+matplotlib==3.11.2
+requests==2.34.2
+PyYAML==6.0.3
+pyreadr==0.5.9          # lecture des fichiers .rda de nycflights23
+nycflights13==0.0.3     # recoupement des CSV nycflights13 (facultatif)
+nbformat==5.11.1
+nbclient==0.11.0
+nbconvert==7.18.0
+ipykernel==7.4.0
+pytest==9.1.1
+pillow==13.0.0.post1

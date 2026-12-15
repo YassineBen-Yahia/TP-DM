@@ -1,0 +1,18 @@
+project: SmartDelay
+methodology: CRISP-DM
+target:
+  name: is_late_15
+  definition: "1 si retard à l'arrivée >= 15 minutes, 0 sinon"
+  threshold_minutes: 15
+prediction_moment_minutes_before_departure: 60
+http:
+  timeout_seconds: 60
+  max_retries: 3
+  backoff_seconds: 2
+  chunk_bytes: 1048576
+consolidation:
+  chunksize: 200000
+figures:
+  dpi: 200
+  formats: [png, svg]
+random_seed: 42
