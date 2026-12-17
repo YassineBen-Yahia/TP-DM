@@ -15,7 +15,13 @@ from nbclient.exceptions import CellExecutionError
 from nbconvert import HTMLExporter
 
 ROOT = Path(__file__).resolve().parents[1]
-ORDER = ["01_business_and_data_sources.ipynb", "02_data_understanding.ipynb", "03_data_quality_audit.ipynb"]
+ORDER = [
+    "01_business_and_data_sources.ipynb",
+    "02_data_understanding.ipynb",
+    "03_data_quality_audit.ipynb",
+    "04_data_cleaning.ipynb",
+    "05_descriptive_analysis_and_clustering.ipynb",
+]
 
 
 def run(name: str) -> dict:

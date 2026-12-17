@@ -7,7 +7,7 @@ Exemple :
 Entrées : data/processed/{tunisair,nyc13,nyc23}_clean.parquet (+ weather.csv / airlines.csv / airports.csv)
 Sorties :
     - results/analysis/*.csv (statistiques descriptives, tests, clustering)
-    - figures/analysis/A01..A07, A09 (descriptif) et A10..A14 (clustering) .{png,svg}
+    - figures/analysis/A01..A09 (descriptif) et A10..A14 (clustering) .{png,svg}
     - results/figure_registry.csv (mis à jour)
 """
 from __future__ import annotations
@@ -32,7 +32,7 @@ def main() -> int:
         "mean_delay_min", "median_min", "p90_min",
     ]].to_string(index=False))
 
-    print("\n2/4 — Génération des 8 figures descriptives (PNG + SVG)...")
+    print("\n2/4 — Génération des 9 figures descriptives (PNG + SVG)...")
     for r in generate_all_analysis_figures(desc_res):
         print(f"  [OK] {r['figure_id']} -> {r['file_png']}")
 

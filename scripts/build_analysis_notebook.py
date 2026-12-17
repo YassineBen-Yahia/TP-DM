@@ -142,9 +142,10 @@ display(orig[orig["dataset"] == "tunisair"].head(8)[[
 Les tests statistiques (Chi-2 + V de Cramér, Kruskal-Wallis, corrélations de rang de Spearman) permettent de hiérarchiser l'influence des facteurs explicatifs sur les retards.
 """),
         code("""
-r = fig_map["A09_correlations_taille_effet"]
-display(Image(filename=str(ROOT / r["file_png"])))
-display(Markdown(f"**{r['title_fr']} — Interprétation :** {r['interpretation_fr']}"))
+for fid in ["A08_impact_meteo_nyc23", "A09_correlations_taille_effet"]:
+    r = fig_map[fid]
+    display(Image(filename=str(ROOT / r["file_png"])))
+    display(Markdown(f"**{r['title_fr']} — Interprétation :** {r['interpretation_fr']}"))
 """),
         code("""
 st = desc["stat_tests"].copy()

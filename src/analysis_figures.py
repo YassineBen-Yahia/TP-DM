@@ -1,4 +1,4 @@
-"""Figures de la Phase 3 : Analyse descriptive et tests statistiques (A01-A07, A09).
+"""Figures de la Phase 3 : Analyse descriptive et tests statistiques (A01-A09).
 
 Toutes les figures utilisent l'identité visuelle du projet (src/visualization.py),
 calculent leurs annotations dynamiquement à partir des données réelles et sont
@@ -352,6 +352,135 @@ def fig_A07_distance_duration_propagation(dfs: dict[str, pd.DataFrame]) -> dict:
     )
 
 
+# ------------------------------------------------------------------ A08
+def fig_A08_weather_impact(
+    nyc23_weather: pd.DataFrame,
+    weather_match_pct: float | None = None,
+) -> dict:
+    """Impact de la visibilité, des précipitations et du vent sur les retards (NYC 2023)."""
+    setup_style()
+    cols = ["visib", "precip", "wind_speed", "delay_min", "is_late"]
+    sub = nyc23_weather[cols].dropna().copy()
+    n = len(sub)
+    baseline_rate = float(sub["is_late"].mean() * 100.0)
+
+    specs = [
+        (
+            "Visibilité au départ (miles)",
+            pd.cut(
+                sub["visib"],
+                bins=[-1.0, 2.0, 5.0, 9.99, 11.0],
+                labels=["≤ 2 mi", "2–5 mi", "5–9 mi", "10 mi\n(optimale)"],
+            ),
+            ["#d63031", "#e17055", "#f4a261", SERIES["nyc23"]],
+        ),
+        (
+            "Précipitations horaires (pouces/h)",
+            pd.cut(
+                sub["precip"],
+                bins=[-1.0, 0.0, 0.05, 100.0],
+                labels=["Aucune\n(0)", "Légère\n(≤ 0,05)", "Mod. / Forte\n(> 0,05)"],
+            ),
+            [SERIES["nyc23"], "#f4a261", "#d63031"],
+        ),
+        (
+            "Vitesse du vent au départ (mph)",
+            pd.cut(
+                sub["wind_speed"],
+                bins=[-1.0, 9.999, 15.0, 20.0, 200.0],
+                labels=["< 10", "10–15", "15–20", "> 20"],
+            ),
+            [SERIES["nyc23"], "#55c7a8", "#f4a261", "#d63031"],
+        ),
+    ]
+
+    fig, axes = plt.subplots(1, 3, figsize=(13.8, 4.6), sharey=True)
+    summary_bits: list[str] = []
+
+    for idx, (ax, (title, cat, colors)) in enumerate(zip(axes, specs)):
+        grp = (
+            sub.groupby(cat, observed=False)
+            .agg(
+                n=("is_late", "size"),
+                rate=("is_late", lambda s: float(s.mean() * 100.0)),
+                mean_delay=("delay_min", "mean"),
+            )
+            .reset_index()
+        )
+        x = np.arange(len(grp))
+        bars = ax.bar(x, grp["rate"], width=0.62, color=colors, edgecolor="white", linewidth=1.0)
+        ax.axhline(
+            baseline_rate,
+            color=TEXT2,
+            ls="--",
+            lw=1.1,
+            zorder=1,
+            label=f"Moyenne NYC 2023 ({baseline_rate:.1f} %)" if idx == 0 else None,
+        )
+        for xi, row in grp.iterrows():
+            r_val = row["rate"]
+            m_val = row["mean_delay"]
+            sign = "+" if m_val >= 0 else "−"
+            ax.text(
+                xi,
+                r_val + 1.2,
+                f"{r_val:.1f} %\n({sign}{abs(m_val):.1f} min)",
+                ha="center",
+                va="bottom",
+                fontsize=8.2,
+                color=TEXT,
+                linespacing=1.15,
+                zorder=4,
+                bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.85, "pad": 1.2},
+            )
+        tick_labels = [
+            f"{lbl}\n(n={fmt_int(int(cnt))})"
+            for lbl, cnt in zip(grp.iloc[:, 0], grp["n"])
+        ]
+        ax.set_xticks(x, tick_labels, fontsize=8.3)
+        ax.set_title(title, fontsize=10.2)
+        ax.grid(axis="x", visible=False)
+        if idx == 0:
+            ax.set_ylabel("Vols en retard ≥ 15 min (%)")
+            ax.legend(fontsize=8.0, loc="upper right")
+
+        best = grp.loc[grp["rate"].idxmin()]
+        worst = grp.loc[grp["rate"].idxmax()]
+        summary_bits.append(
+            f"{title.split(' (')[0]} : {best['rate']:.1f} % → {worst['rate']:.1f} %"
+        )
+
+    axes[0].set_ylim(0, 52)
+    fig.suptitle(
+        "Impact des conditions météorologiques au départ sur les retards (NYC 2023)",
+        x=0.01,
+        ha="left",
+        fontweight="bold",
+    )
+    match_note = (
+        f"Appariement horaire : {weather_match_pct:.2f} % — "
+        if weather_match_pct is not None
+        else ""
+    )
+    footer(
+        fig,
+        "nyc23_clean.parquet + weather.csv (BTS 2023)",
+        n,
+        f"{match_note}vols complets sur visibilité, précipitations et vent. Entre parenthèses : retard moyen à l'arrivée.",
+    )
+    interp = "Dégradation nette de la ponctualité par mauvais temps — " + " ; ".join(summary_bits) + "."
+    return save_figure(
+        fig,
+        "A08_impact_meteo_nyc23",
+        FOLDER,
+        "Impact des conditions météorologiques au départ sur les retards (NYC 2023)",
+        "nyc23_weather",
+        n,
+        interp,
+        "Météo observée uniquement à l'aéroport de départ (JFK, LGA, EWR) ; la météo à destination n'est pas incluse.",
+    )
+
+
 # ------------------------------------------------------------------ A09
 def fig_A09_correlations_and_effect_sizes(stat_tests: pd.DataFrame) -> dict:
     setup_style()
@@ -415,7 +544,7 @@ def fig_A09_correlations_and_effect_sizes(stat_tests: pd.DataFrame) -> dict:
 
 
 def generate_all_analysis_figures(desc_res: dict[str, Any]) -> list[dict]:
-    """Génère les 8 figures de la Phase 3 et retourne leurs entrées de registre."""
+    """Génère les 9 figures de la Phase 3 et retourne leurs entrées de registre."""
     dfs = desc_res["dfs"]
     rows = [
         fig_A01_delay_distributions(dfs, desc_res["global_summary"]),
@@ -425,6 +554,7 @@ def generate_all_analysis_figures(desc_res: dict[str, Any]) -> list[dict]:
         fig_A05_airlines_nyc(desc_res["operational"], dfs["tunisair"]),
         fig_A06_airports_and_routes(desc_res["operational"]),
         fig_A07_distance_duration_propagation(dfs),
+        fig_A08_weather_impact(desc_res["nyc23_weather"], desc_res.get("weather_match_pct")),
         fig_A09_correlations_and_effect_sizes(desc_res["stat_tests"]),
     ]
     return rows
